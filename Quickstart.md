@@ -20,7 +20,7 @@ This part is specific to the hardware you will connect, but here I will share th
 You will need the following Items
 | ITEMS | DESCRIPTION | QUANTITY|
 |-------|---------------------------------|--------|
-| Raspberry Pi| Runs all the logic and supplies 5V to the motor driver | x1 |
+| Raspberry Pi | Runs all the logic and supplies 5V to the motor driver | x1 |
 | L293D | Motor Driver that is will either allow the circuit to the vibrator, or disallow | x1 (I would bulk buy more) |
 | Breadboard | Prototyping and connecting everything | x1 |
 | Wires | Breadboard wires. Make sure they can withstand some amount of current, if you don't have a Pi breadboard ribbon, get female to male in addition to male to male| x10 |
