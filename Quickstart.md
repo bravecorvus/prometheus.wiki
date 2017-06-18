@@ -46,7 +46,7 @@ Enable 1, 2 Driver Channels      [1   u   16]  Chip Power (5V)
                Motor Power (12V) [8        9] Enable 3, 4 Driver Channels
 ```
 
-source: [TexasInstruments](http://www.ti.com/lit/ds/symlink/l293.pdf)
+source: [Texas Instruments](http://www.ti.com/lit/ds/symlink/l293.pdf)
 
 Where the u at the top center represents the divet in the chip to show which side is up. We only need to use one side of the chip.
 This chip was initially created to be able to run two stepper motors (stepper meaning bidirectional), one on the left and one on the right.
@@ -70,6 +70,14 @@ Input 1 = True | Input 2 = False | then Enable 1, 2 = True.
 ```
 
 Furthermore, after looking at many tutorials, I could not figure out why my circuit was not working, and I realized that I had to ground 12 and 13  as well as 4 and 5 since the Chip's 5V also needed to ground somewhere.
+
+Since I had alot of trouble hooking this up for the first time, here are some pictures to easily wire up a breadboard to the correct settings.
+
+https://68.media.tumblr.com/c1b56697c359d7ca5a5fcad3bc0e85ff/tumblr_orqz44TWmx1s5a4bko4_1280.jpg
+https://68.media.tumblr.com/5755aeb7cfb839b3008467150f8414db/tumblr_orqz44TWmx1s5a4bko3_1280.jpg
+https://68.media.tumblr.com/bf926ab0901552461b2412e3273590d3/tumblr_orqz44TWmx1s5a4bko2_1280.jpg
+https://68.media.tumblr.com/58fdaee5b14adbc83b27b876048b3deb/tumblr_orqz44TWmx1s5a4bko1_1280.jpg
+https://68.media.tumblr.com/30f8421ad64e03ab974ffe6b1a399ed8/tumblr_orqz44TWmx1s5a4bko5_1280.jpg
 
 ### Sound
 To get a decent sound interface, you will need to output the sound through the USB sound interface.
