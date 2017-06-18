@@ -18,7 +18,7 @@ $unzip Prometheus.v1.0.2.zip -d Prometheus
 This part is specific to the hardware you will connect, but here I will share the setup assuming you are using the same setup as me. (e.g. you already own a bed vibrator that runs 12V @ 0.5A and center pin positive, you have a separate power source that is 12V @1+A, and a sound system)
 
 You will need the following Items
-| ITEMS | DESCRIPTION | QUANTITY|
+| ITEMS | DESCRIPTION | QUANTITY |
 |-------|---------------------------------|--------|
 | Raspberry Pi | Runs all the logic and supplies 5V to the motor driver | x1 |
 | L293D | Motor Driver that is will either allow the circuit to the vibrator, or disallow | x1 (I would bulk buy more) |
