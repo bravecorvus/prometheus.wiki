@@ -16,6 +16,19 @@ To set up the Bed vibrator on the breadboard, I used the following hardware conf
 Looking at the following diagram of the L293D schematic 
 ![L293D](http://www.robotplatform.com/howto/L293/img_l/L293D_Skeleton.jpg)
 
+Connects the following way using the BCM layout for Pi 3 (https://i.stack.imgur.com/yWGmW.png)
+1. Connects to the Pi 11 GPIO Pin 17
+2. Connects to the Pi 29 GPIO Pin 5
+3. Connects to the + Signal for the Bed Vibrator
+4. Connects to the Pi 6 GND
+5. Connects to the Pi 6 GND
+6. Connects to the ground of the Bed Vibrator
+7. Connects to Pi 31 GPIO Pin 6
+8. Connects with the 12V+ power.
+9. Connects to Pi 2 5V+
+12. 12V Ground
+13. 12V Ground
+
 
 ## Pics of my Personal Set Up
 ![pic1](https://68.media.tumblr.com/c1b56697c359d7ca5a5fcad3bc0e85ff/tumblr_orqz44TWmx1s5a4bko4_1280.jpg)
@@ -24,3 +37,5 @@ Looking at the following diagram of the L293D schematic
 ![pic4](https://68.media.tumblr.com/58fdaee5b14adbc83b27b876048b3deb/tumblr_orqz44TWmx1s5a4bko1_1280.jpg)
 ![pic5](https://68.media.tumblr.com/30f8421ad64e03ab974ffe6b1a399ed8/tumblr_orqz44TWmx1s5a4bko5_1280.jpg)
 
+## Sound
+If you get a USB interface, you should be able to plug it into the Pi's USB interface. Go to [Quickstart](https://github.com/gilgameshskytrooper/Prometheus/wiki/Quickstart) for more information about seting this up.
