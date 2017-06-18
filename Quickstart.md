@@ -7,8 +7,7 @@ If this is you, then this section will describe the minimum number of steps to g
 Going into the command line, do the following
 
 ```
-$sudo apt-get install git vlc-nox golang wget unzip
-$git clone https://github.com/gilgameshskytrooper/AtomicClock.git
+$sudo apt-get install vlc-nox unzip
 $wget https://github.com/gilgameshskytrooper/Prometheus/releases/download/1.0.2/Prometheus.v1.0.2.zip
 $mkdir Prometheus
 $unzip Prometheus.v1.0.2.zip -d Prometheus
