@@ -17,13 +17,13 @@ Looking at the following diagram of the L293D schematic
 ![L293D](http://www.robotplatform.com/howto/L293/img_l/L293D_Skeleton.jpg)
 
 Connects the following way using the BCM layout for Pi 3 (https://i.stack.imgur.com/yWGmW.png)
-1. Connects to the Pi 11 GPIO Pin 17
-2. Connects to the Pi 29 GPIO Pin 5
+1. Connects to the Pi GPIO Pin 17
+2. Connects to the Pi GPIO Pin 22
 3. Connects to the + Signal for the Bed Vibrator
-4. Connects to the Pi 6 GND
-5. Connects to the Pi 6 GND
+4. Connects to the 5V GND
+5. Connects to the 5V GND
 6. Connects to the ground of the Bed Vibrator
-7. Connects to Pi 31 GPIO Pin 6
+7. Connects to Pi GPIO Pin 23
 8. Connects with the 12V+ power.
 9. Connects to Pi 2 5V+
 12. 12V Ground
