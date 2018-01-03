@@ -8,9 +8,9 @@ Going into the command line, do the following
 
 ```
 $ sudo apt-get install vlc-nox unzip
-$ wget https://github.com/gilgameshskytrooper/Prometheus/releases/download/1.0.2/Prometheus.v1.0.2.zip
+$ wget https://github.com/gilgameshskytrooper/prometheus/releases/download/v2.2.0/prometheus.v2.2.0.zip
 $ mkdir Prometheus
-$ unzip Prometheus.v1.0.2.zip -d Prometheus
+$ unzip prometheus.v2.2.0.zip -d Prometheus
 ```
 
 ### Hardware Stuff
