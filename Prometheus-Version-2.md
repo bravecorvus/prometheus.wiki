@@ -19,10 +19,15 @@
 | 12V Power Toggle Switch | This adds a separate mechanism to enable or disable the circuits other than just unplugging the device. I am using a three toggle racing switch (made for cars) to independently control the circuits powering the nixie clock, the Raspberry Pi, and the bed vibrator separately. Although 3 might be overkill , you will want at least 2 for reasons I will explain later. | 2x-3x |
 
 # Wiring
-Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner build, the schematic's complexity increased slightly. We will use a 12V -> 5V converter to get the 5V power we need.
+Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner build, the schematic's complexity increased slightly. 
 
 ## Pi
 The main Prometheus program is run on the Raspberry Pi. The Raspberry Pi is responsible for hosting a small website which acts as the user interface for the alarms, getting accurate time from the web (which it will use to check if the user supplied alarm time matches the current time at the beginning of every minute as well as updating the nixie clock with the most accurate time via serial USB), sending the logical signals to the L293D motor driver chip (to enable or disable the 12V current to the bed vibrator) via GPIO pins, and outputting alarm sounds (to a external sound system).
+
+Since the Pi needs a 5V power supply, we will use a 12V -> 5V converter to get the 5V power we need. Furthermore, instead of using the standard micro-USB port, we will power the Pi through the sound card's interface.
+
+![hifiberry](https://www.hifiberry.com/wp-content/uploads/2017/04/digi_pro_power.jpg)
+*Ignore the 3.3V part. The updated [HifiBerry Digi+ Pro](https://www.hifiberry.com/products/digiplus/) gets the 3.3V power from the 5V.*
 
 ## L293D Motor Driver
 The L293D motor driver is a bi-directional motor driving chip which enables or disables a 12V current (or even reverses the direction of the current) based on 3 digital logical signals. (For our purposes, think of it as a standard room light switch that is controlled digitally rather than through a physical flip of the switch.) *Although it fits within the capabilities of the L293D, we definitely don't want to reverse the current for fear of damaging the Bed Vibrator.
@@ -75,6 +80,10 @@ Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 22 as Inpu
 | 2 | Connects to the Pi GPIO Pin 22 |
 | 7 | Connects to Pi GPIO Pin 23 |
 *Note, I had to change pin 5 to 22 and pin 6 to 23 from my original prototype schematic since [my RPi sound card uses both 5 and 6](https://www.hifiberry.com/build/documentation/gpio-usage-of-hifiberry-boards/).*
+
+Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to access the pins via the Digi+ Pro's interface. However, the locations of the pins on the Digi+ Pro mirrors the location on the Raspberry Pi so this will not be that hard.
+
+![digi](https://78.media.tumblr.com/42aa6a95b2f0df5309fdd6f30fc6bbca/tumblr_p27l3osHb11s5a4bko1_1280.jpg)
 
 
 
