@@ -18,4 +18,4 @@
 | 12V Power Toggle Switch | This adds a separate mechanism to enable or disable the circuits other than just unplugging the device. I am using a three toggle racing switch (made for cars) to independently control the circuits powering the nixie clock, the Raspberry Pi, and the bed vibrator separately. Although 3 might be overkill , you will want at least 2 for reasons I will explain later. | 2x-3x |
 
 # Wiring
-Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner, more convenient build, the schematic is a bit more complex because of this.
+Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner build, the schematic's complexity increased slightly.
