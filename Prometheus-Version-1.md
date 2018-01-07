@@ -1,4 +1,4 @@
-*Note, this version is the prototype hardware set-up which was superseded by [Prometheus version 2](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-2). Although useful for rapid prototyping purposes, I would personally recommend you try to build based on [version 2](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-2) as it has numerous improvements such as structural strength, single power source, better sound quality, and better aesthetics.*
+> *Note, this version is the prototype hardware set-up which was superseded by [Prometheus version 2](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-2). Although useful for rapid prototyping purposes, I would personally recommend you try to build based on [version 2](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-2) as it has numerous improvements such as structural strength, single power source, better sound quality, and better aesthetics.*
 
 You will need the following components:
 
