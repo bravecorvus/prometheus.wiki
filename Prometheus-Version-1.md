@@ -80,7 +80,9 @@ If you need help to figure out the GPIO pin numbers, check out this chart:
 ---
 
 # Wrap-Up
-The rest should be self-explanatory. Here are some pictures to get you started with the wiring
+The rest should be self-explanatory. Here are some pictures to help you get you started with the wiring.<br><br>
+
+
 ![pic1](https://68.media.tumblr.com/c1b56697c359d7ca5a5fcad3bc0e85ff/tumblr_orqz44TWmx1s5a4bko4_1280.jpg)
 ![pic2](https://68.media.tumblr.com/5755aeb7cfb839b3008467150f8414db/tumblr_orqz44TWmx1s5a4bko3_1280.jpg)
 ![pic3](https://68.media.tumblr.com/bf926ab0901552461b2412e3273590d3/tumblr_orqz44TWmx1s5a4bko2_1280.jpg)
