@@ -56,9 +56,9 @@ go get github.com/robfig/cron
 go get github.com/stianeikeland/go-rpio
 go get github.com/jacobsa/go-serial/serial
 ```
-> [`robfig/cron`](https://github.com/robfig/cron) is a library that provides an easy to use cron task interface (which Prometheus uses to run the alarm logic exactly once a minute (as well as the 1 second interval to send the time signal via serial USB to the Nixie Clock Arduino board)
-> [`stianeikeland/go-rpio`](https://github.com/stianeikeland/go-rpio) is a library that lets you work with the GPIO pins using golang. The code that directly uses `go-rpio` is located in [gpio/gpio.go](https://godoc.org/github.com/gilgameshskytrooper/prometheus/gpio)
-> [`jacobsa/go-serial/serial`](https://github.com/jacobsa/go-serial/tree/master/serial) is a library used send the time + LED color strings to the Arduino clock.
+> [`robfig/cron`](https://github.com/robfig/cron) is a library that provides an easy to use cron task interface (which Prometheus uses to run the alarm logic exactly once a minute (as well as the 1 second interval to send the time signal via serial USB to the Nixie Clock Arduino board).</br>
+> [`stianeikeland/go-rpio`](https://github.com/stianeikeland/go-rpio) is a library that lets you work with the GPIO pins using golang. The code that directly uses `go-rpio` is located in [gpio/gpio.go](https://godoc.org/github.com/gilgameshskytrooper/prometheus/gpio)</br>
+> [`jacobsa/go-serial/serial`](https://github.com/jacobsa/go-serial/tree/master/serial) is a library used send the time + LED color strings to the Arduino clock.</br>
 
 ### Pull and Build Prometheus
 
