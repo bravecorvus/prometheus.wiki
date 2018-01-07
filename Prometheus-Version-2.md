@@ -79,6 +79,7 @@ Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 22 as Inpu
 | 1 | Connects to the Pi GPIO Pin 17 |
 | 2 | Connects to the Pi GPIO Pin 22 |
 | 7 | Connects to Pi GPIO Pin 23 |
+
 *Note, I had to change pin 5 to 22 and pin 6 to 23 from my original prototype schematic since [my RPi sound card uses both 5 and 6](https://www.hifiberry.com/build/documentation/gpio-usage-of-hifiberry-boards/).*
 
 Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to access the pins via the Digi+ Pro's interface. However, the locations of the pins on the Digi+ Pro mirrors the location on the Raspberry Pi so this will not be that hard.
