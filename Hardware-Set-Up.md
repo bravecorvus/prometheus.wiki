@@ -5,11 +5,13 @@ You will need the following components:
 | Raspberry Pi 3B | Runs all the logic and supplies 5V to the motor driver | x1 |
 | L293D | Motor Driver that is will either allow the circuit to the vibrator, or disallow | x1 (I would bulk buy more) |
 | Breadboard | Prototyping and connecting everything | x1 |
-| Wires | Breadboard wires. Make sure they can withstand some amount of current, if you don't have a Pi breadboard ribbon, get female to male in addition to male to male| x10 |
-| USB Audio Interface (Optional) | Default Pi audio out is not good, so this provides a way to get clean audio | x1 |
-| SonicAlert SS12V Bed Shaker (Or some other bed shaker) | Bed shaker, runs 12V @ 0.5A (peak 12V @ 1.0A) Center Pin Positive | x1 |
-| 12V @ 1+A DC Power Supply | The main point here is that it is DC, and that it can supply 12V @ 1A or greater than 1A | x1 |
-| Nixie Cathode Clock | You have alot of freedom here, but I personally chose [GRA & AFCH NCS 314](http://www.ebay.com/itm/Nixie-Tubes-Clock-Arduino-Shield-NCS314-for-xUSSR-IN-14-Nixie-Tubes-WITH-TUBES-/162198121548?hash=item25c3c2ec4c:g:JgUAAOSwAuZX6W87) which runs on Arduino (not included) | x1 |
+| Prototype Solder Board (Optional) | To build single component system based on the prototype | x1 |
+| Wires | Breadboard wires. Make sure they can withstand some amount of current (12V), if you don't have a Pi breadboard ribbon, get female to male in addition to male to male| x10 |
+| USB Audio Interface (Optional) | Default Pi TRS output quality is terrible, so this provides a way to get okay audio | x1 |
+| Actual Soundcard (Optional) | Provides even better audio than USB Audio Interface | x1 |
+| SonicAlert SS12V Bed Shaker (Or some other vibration capable device) | Bed shaker, runs 12V @ 0.5A (peak 12V @ 1.0A) Center Pin Positive | x1 |
+| 12V @ 1A DC Power Supply | The main point here is that it is DC, and that it can supply 12V @ 1A or greater than 1A | x1 |
+| Arduino based Nixie Clock | You have some of freedom here, but I personally chose [GRA & AFCH NCS 314](http://www.ebay.com/itm/Nixie-Tubes-Clock-Arduino-Shield-NCS314-for-xUSSR-IN-14-Nixie-Tubes-WITH-TUBES-/162198121548?hash=item25c3c2ec4c:g:JgUAAOSwAuZX6W87) which runs on Arduino (not included) | x1 |
 
 To set up the Bed vibrator on the breadboard, I used the following hardware configuration. The Pi itself is powered by a separate 5V power supply. Then the rest of the circuit is using a 12V power supply. Now, the key part is how the Pi communicates with the bed vibrator. In order to be able be able to turn on, and turn off the bed vibrator via True/False signals, I used a L293D motor driver chip. This chip allows the current to flow, or stops that current depending on the boolean values sent to various IO pins. Of course, this chip has the capacity to control 2 motors, with both forward/backward motion, so it was definitely overkill for this application, but it has served well for me. But please note that because it has the capacity to send a reverse current, please be extra careful not to fry any components during set up.
 
