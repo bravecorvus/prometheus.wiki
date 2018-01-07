@@ -86,5 +86,11 @@ Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to ac
 
 ![digi](https://78.media.tumblr.com/42aa6a95b2f0df5309fdd6f30fc6bbca/tumblr_p27l3osHb11s5a4bko1_1280.jpg)
 
+## NCS314
+NCS314 by GRA & Afch is a nixie clock shield that mounts on top of an Arduino Uno board. An Arduino mounted NCS314 functions as a standalone clock (even with its own alarm sounding mechanism using a micro-speaker system). They wrote [a set of arduino sketches](https://github.com/afch/NixeTubesShieldNCS314/blob/master/Frimwares/Source%20code/Hardware%20Version%201.1%20(HW1.1)/NixieClockShieldNCS314HW1.1.ino) that fully control the cold cathode displays (while keeping track of time using a RTC module on board the shield). However, after I built the prototype, I noticed that the RTC1307 module they were using was highly inaccurate, with time drifting about 10 minutes or so every month. Although the Raspberry Pi lacks an RTC module entirely, it receives accurate time via the NTP protocol as long as it is connected to the internet. Hence, I decided to add a portion of the main Prometheus program to send the most updated time to the Arduino via serial USB every second.
 
+In order to do this, we need to make sure the Raspberry Pi and the clock is connected by a USB connection. Although it entirely possible to just connect the USB type B connector on the Arduino, since my enclosure was too narrow to connect a full USB type B, I decided to solder the USB wires directly to the underside of the Arduino (I also soldered the 12V power wires directly underneath the barrel jack on the Arduino as well).
+![usb](https://78.media.tumblr.com/f71f917d6034a6dd487a4922934ffd04/tumblr_p27lpi19MV1s5a4bko1_1280.jpg)
 
+The USB is VERY difficult to solder as the 4 pins on the Arduino are so close to each other. This is problematic since you can only use a VERY small amount of solder make sure that the USB connectors don't short circuit. Because of the lack of solder, the connections between the wire and the connector kept on detaching. To prevent this from happening, I used a hot glue gun to solidify the joints on top of soldered areas.
+![narrow](https://78.media.tumblr.com/5f5b3610a9ac64f7be0db1b301345182/tumblr_p27m0pWtFd1s5a4bko1_1280.jpg)
