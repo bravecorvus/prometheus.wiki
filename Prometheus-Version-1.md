@@ -44,6 +44,7 @@ To power the bed vibrator, we want to wire the bed vibrator to the L293D circuit
 6. The anode (-) for the Bed Vibrator
 
 The logical signal to enable the 12V circuit is:
+
 | L293D Pin | Digital Boolean |
 | --- | --- |
 | 1 | True |
@@ -51,6 +52,7 @@ The logical signal to enable the 12V circuit is:
 | 7 | False |
 
 Furthermore, the logical signal to disable the 12V circuit is:
+
 | L293D Pin | Digital Boolean |
 | --- | --- |
 | 1 | False |
