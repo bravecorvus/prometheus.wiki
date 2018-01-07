@@ -88,7 +88,7 @@ Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to ac
 
 ### Prototype Board
 Please use the following picture as a reference to soldering the L293D board to a prototype board.
-![pcb](https://78.media.tumblr.com/e635e85bb7687cb91dd8d9e0413720ce/tumblr_p27mlsVq2c1s5a4bko1_540.jpg)
+![pcb](https://78.media.tumblr.com/e635e85bb7687cb91dd8d9e0413720ce/tumblr_p27mlsVq2c1s5a4bko1_1280.jpg)
 
 ## NCS314 Nixie Clock
 NCS314 by GRA & Afch is a nixie clock shield that mounts on top of an Arduino Uno board. An Arduino mounted NCS314 functions as a standalone clock (even with its own alarm sounding mechanism using a micro-speaker system). They wrote [a set of arduino sketches](https://github.com/afch/NixeTubesShieldNCS314/blob/master/Frimwares/Source%20code/Hardware%20Version%201.1%20(HW1.1)/NixieClockShieldNCS314HW1.1.ino) that fully control the cold cathode displays (while keeping track of time using a RTC module on board the shield). However, after I built the prototype, I noticed that the RTC1307 module they were using was highly inaccurate, with time drifting about 10 minutes or so every month. Although the Raspberry Pi lacks an RTC module entirely, it receives accurate time via the NTP protocol as long as it is connected to the internet. Hence, I decided to add a portion of the main Prometheus program to send the most updated time to the Arduino via serial USB every second.
