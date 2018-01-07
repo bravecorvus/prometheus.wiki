@@ -14,8 +14,64 @@
 | 12V @3A+ DC Power Supply | Up from 12V @1A because we are using a single power source to power everything (Pi + Soundcard, Nixie Display, Bed Vibrator, Racing Switch LED | x1 |
 | Wall-Mount Barrel Plugs (5.5x2.1mm) | Since we want to mount the plugs into the clock's enclosure, you will need 2 wall-mounted ones (rather than breadboard ones) One for the 12V power in, and one to power the SSV12 Bed Vibrator | x2 |
 | Arduino based Nixie Clock | You have some freedom here, but I personally chose [GRA & AFCH NCS 314](http://www.ebay.com/itm/Nixie-Tubes-Clock-Arduino-Shield-NCS314-for-xUSSR-IN-14-Nixie-Tubes-WITH-TUBES-/162198121548?hash=item25c3c2ec4c:g:JgUAAOSwAuZX6W87) which runs on Arduino (not included). *An important note: The Pi is NOT directly controlling the cold cathode displays. The logic to run the clock is running on the Arduino itself. Instead of a master -> slave architecture, Prometheus is only sending the time + LED information via serial USB, and the Arduino logic board is controlling the analog switching required to run the nixie clock as well as self-adjusting its own internal clock based on that information* | x1 |
+| Spare USB Cable | To save on space, you are going to want to strip a USB cable (leaving the USB type A side intact and solder it directly to the USB port on the Arduino | x1 |
 | 12V to 5V Step Converter | Since we want a single power supply to power everything (and Raspberry Pi will definitely burn out if you use 12V, we need to convert it to a stable 5V for the Pi + soundcard circuit)  | 1x |
 | 12V Power Toggle Switch | This adds a separate mechanism to enable or disable the circuits other than just unplugging the device. I am using a three toggle racing switch (made for cars) to independently control the circuits powering the nixie clock, the Raspberry Pi, and the bed vibrator separately. Although 3 might be overkill , you will want at least 2 for reasons I will explain later. | 2x-3x |
 
 # Wiring
-Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner build, the schematic's complexity increased slightly.
+Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner build, the schematic's complexity increased slightly. We will use a 12V -> 5V converter to get the 5V power we need.
+
+## Pi
+The main Prometheus program is run on the Raspberry Pi. The Raspberry Pi is responsible for hosting a small website which acts as the user interface for the alarms, getting accurate time from the web (which it will use to check if the user supplied alarm time matches the current time at the beginning of every minute as well as updating the nixie clock with the most accurate time via serial USB), sending the logical signals to the L293D motor driver chip (to enable or disable the 12V current to the bed vibrator) via GPIO pins, and outputting alarm sounds (to a external sound system).
+
+## L293D Motor Driver
+The L293D motor driver is a bi-directional motor driving chip which enables or disables a 12V current (or even reverses the direction of the current) based on 3 digital logical signals. (For our purposes, think of it as a standard room light switch that is controlled digitally rather than through a physical flip of the switch.) *Although it fits within the capabilities of the L293D, we definitely don't want to reverse the current for fear of damaging the Bed Vibrator.
+
+Observe the following L293D schematic.
+
+![L293D](http://www.robotplatform.com/howto/L293/img_l/L293D_Skeleton.jpg)
+
+This means that we need the following connections to supply power to the chip (both the 12V circuit that the chip controls, and the 5V that controls the chip).
+
+| L293D Pin | Description |
+| --- | --- |
+| 4 | Connects to the 5V GND |
+| 5 | Connects to the 5V GND |
+| 8 | Connects with the 12V+ power. |
+| 9 | Connects to Pi 2 5V+ |
+| 12 | 12V Ground |
+| 13 | 12V Ground |
+
+To power the bed vibrator, we want to wire the bed vibrator to the L293D circuit as follows:
+
+| L293D Pin | Description |
+| --- | --- |
+| 3 | The cathode (+) for the Bed Vibrator |
+| 6 | The anode (-) for the Bed Vibrator |
+
+The logical signal to enable the 12V circuit is:
+
+| L293D Pin | Digital Boolean |
+| --- | --- |
+| 1 | True |
+| 2 | True |
+| 7 | False |
+
+Furthermore, the logical signal to disable the 12V circuit is:
+
+| L293D Pin | Digital Boolean |
+| --- | --- |
+| 1 | False |
+| 2 | True/False |
+| 7 | True/False |
+
+> *Programmatically, I am sending `False` to all three connections, but as long as you disable Enable1, the circuit is stopped.*
+
+Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 5 as Input1, and Pi GPIO pin 6 as Input2, connect the RPi GPIO pins to L293D pins as follows:
+
+| L293D Pin | Description |
+| --- | --- |
+| 1 | Connects to the Pi GPIO Pin 17 |
+| 2 | Connects to the Pi GPIO Pin 5 |
+| 7 | Connects to Pi GPIO Pin 6 |
+
