@@ -56,9 +56,10 @@ Furthermore, the logical signal to disable the 12V circuit is:
 | L293D Pin | Digital Boolean |
 | --- | --- |
 | 1 | False |
-| 2 | False |
-| 7 | False |
+| 2 | True/False |
+| 7 | True/False |
 
+> *Programmatically, I am sending `False` to all three connections, but as long as you disable Enable1, the circuit is stopped.*
 
 Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 5 as Input1, and Pi GPIO pin 6 as Input2, connect the RPi GPIO pins to L293D pins as follows:
 1. Connects to the Pi GPIO Pin 17
