@@ -32,16 +32,21 @@ Observe the following L293D schematic.
 
 This means that we need the following connections to supply power to the chip (both the 12V circuit that the chip controls, and the 5V that controls the chip).
 
-4. Connects to the 5V GND
-5. Connects to the 5V GND
-8. Connects with the 12V+ power.
-9. Connects to Pi 2 5V+
-12. 12V Ground
-13. 12V Ground
+| L293D Pin | Description |
+| --- | --- |
+| 4 | Connects to the 5V GND |
+| 5 | Connects to the 5V GND |
+| 8 | Connects with the 12V+ power. |
+| 9 | Connects to Pi 2 5V+ |
+| 12 | 12V Ground |
+| 13 | 12V Ground |
 
 To power the bed vibrator, we want to wire the bed vibrator to the L293D circuit as follows:
-3. The cathode (+) for the Bed Vibrator
-6. The anode (-) for the Bed Vibrator
+
+| L293D Pin | Description |
+| --- | --- |
+| 3 | The cathode (+) for the Bed Vibrator |
+| 6 | The anode (-) for the Bed Vibrator |
 
 The logical signal to enable the 12V circuit is:
 
@@ -62,9 +67,12 @@ Furthermore, the logical signal to disable the 12V circuit is:
 > *Programmatically, I am sending `False` to all three connections, but as long as you disable Enable1, the circuit is stopped.*
 
 Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 5 as Input1, and Pi GPIO pin 6 as Input2, connect the RPi GPIO pins to L293D pins as follows:
-1. Connects to the Pi GPIO Pin 17
-2. Connects to the Pi GPIO Pin 5
-7. Connects to Pi GPIO Pin 6
+
+| L293D Pin | Description |
+| --- | --- |
+| 1 | Connects to the Pi GPIO Pin 17 |
+| 2 | Connects to the Pi GPIO Pin 5 |
+| 7 | Connects to Pi GPIO Pin 6 |
 
 If you need help to figure out the GPIO pin numbers, check out this chart:
 ![GPIO](https://i.stack.imgur.com/yWGmW.png)
