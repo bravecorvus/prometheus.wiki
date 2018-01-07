@@ -1,1 +1,1 @@
-As of now, this project hasn't caught on enough interest to have questions asked frequently. But please feel free to contact me at [leeas@stolaf.edu](mailto:leeas@stolaf.edu)
+As of now, this project hasn't caught on enough interest to have questions asked frequently. But please feel free to contact me at [aleewebproductions@gmail.com](mailto:aleewebproductions@gmail.com)
