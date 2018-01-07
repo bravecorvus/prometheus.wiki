@@ -1,27 +1,79 @@
-To Install from source, run the following commands:
+*Note, Prometheus has been thoroughly tested on Raspberry Pi 3B. Although there is no reason why it shouldn't work on other devices as well, I cannot guarantee it will work on your device if it is not Raspberry Pi 3B.*
+
+# 1. Install Dependencies
+
+First, you need VLC which prometheus uses to play sound files.
 
 ```
-$ sudo apt-get install git vlc-nox golang wget unzip
-$ git clone https://github.com/gilgameshskytrooper/Prometheus.git
-$ cd Prometheus/source/golang
-$ go get github.com/robfig/cron
-$ go get github.com/stianeikeland/go-rpio
-```
-Next, replace the email in [email](https://github.com/gilgameshskytrooper/Prometheus/blob/master/source/golang/public/json/email) to be the email you want to receive notifications if the IP changes. Then replace the lines 158-159 of main.go with a gmail address that Prometheus can use to send the notifications from. (If you use the [prebuilt binary](https://github.com/gilgameshskytrooper/Prometheus/releases), an email is already provided).
-
-```
-$ go build main.go
+sudo apt install vlc-nox
 ```
 
-The, just run the executable. Now for this step, I would suggest installing tmux so that you can save this session, without having to spawn a VNC session, or keep an SSH server open at all times.
+However, since you are using the command `cvlc` from `rc.local`, you will also need to enable root to be able to execute it (since by default, VLC does not allow the root use to start the app)
+```
+sudo apt install bless
+sudo bless $(which cvlc)
+sed -i 's/geteuid/getppid/' $(which cvlc)
+```
+*Prometheus comes with an example sound file which it can play using VLC. You can change this from the front-end UI.*
+
+# 2. Install Prometheus
+
+## Easy Way
+The easiest way to install Prometheus is by downloading the prebuilt executables provided here under Releases, unzipping them, and then putting them in `rc.local`
 
 ```
-tmux new-session -s alarm
-cd Prometheus/source/golang
-./main
-(Ctrl-B D) - {WILL DETACH THE SESSION, BUT CONTINUE THE PROCESSES STARTED IN THE SESSION)
+wget https://github.com/gilgameshskytrooper/prometheus/releases/download/v2.2.3/prometheus.v2.2.3.zip
+unzip prometheus.v2.2.3.zip
+rm prometheus.v2.2.3.zip
+```
+> In `/etc/rc.local`, add the following line at the end:
+```
+/[path_to_prometheus]/prometheus &
+```
+When you restart the Pi, prometheus will automatically run. *The `&` at the end is to ensure that bash runs prometheus, then sends it to a background in order to finish other boot processes.*
+
+---
+## Install From Source
+Installing from source requires a few more dependencies.
+
+### Golang and golang packages
+```
+sudo apt install golang
+```
+Then you need to add a GOPATH in `~/.profile` (or `~/.bashrc` if you prefer)
+> Add the following lines to `~/.profile`
+```
+export GOPATH=/home/pi/go
+export PATH=$PATH:$(go env GOPATH)/bin
+```
+Then, you need to add those environments to bash.
+```
+source ~/.profile
+```
+Now that you have a Golang environment set up, get the packages Prometheus depends on.
+```
+go get github.com/robfig/cron
+go get github.com/stianeikeland/go-rpio
 ```
 
-Now, Prometheus is ready to go. By default, I am using a Creative Commons Audio File, so replace with the one of your choice using the [web interface](https://github.com/gilgameshskytrooper/Prometheus/wiki/User-Interface-Tutorial)
+### Pull and Build Prometheus
 
+```
+git clone https://github.com/gilgameshskytrooper/prometheus.git
+cd prometheus/
+go build
+```
+
+### Automatically Run in Background
+To run prometheus automatically in the background for every reboot, you will want to add it to `rc.local`.
+
+> In `/etc/rc.local`, add the following line at the end:
+```
+/[path_to_prometheus]/prometheus &
+```
+When you restart the Pi, prometheus will automatically run. *The `&` at the end is to ensure that bash runs prometheus, then sends it to a background in order to finish other boot processes.*
+
+
+---
+With either method, Prometheus will run automatically when your Pi starts up.
 Bon voyage
