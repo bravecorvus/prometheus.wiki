@@ -1,5 +1,6 @@
-Please refer to [godocs](https://godoc.org/github.com/gilgameshskytrooper/Prometheus/source/) for more specific information.
+Please refer to [main code document](https://github.com/gilgameshskytrooper/prometheus/blob/master/Prometheus.md) for more specific information.
 
+## Godoc links
 - [prometheus.go](https://godoc.org/github.com/gilgameshskytrooper/Prometheus/source)
 - [utils/utils.go](https://godoc.org/github.com/gilgameshskytrooper/Prometheus/source/prometheus/utils)
 - [structs/structs.go](https://godoc.org/github.com/gilgameshskytrooper/Prometheus/source/prometheus/structs)
