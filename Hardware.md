@@ -3,7 +3,7 @@ The hardware set-up underwent a 2 stages of iteration. Although I finished a ful
 
 For the purpose of this guide, I will refer to the prototype as Prometheus v1 and finished one (I am currently using) as Prometheus v2.
 
-[Prometheus v1](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
+### [Prometheus v1](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
 [![version1](https://78.media.tumblr.com/76f6b703325b9a30ae582988a6c8926c/tumblr_p27f80aH6b1s5a4bko1_1280.jpg)](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
 
 
