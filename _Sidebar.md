@@ -1,4 +1,7 @@
-afasdfasdfasdfa
-sadfas
-fgd
-arhesth4awtgrbrsawrg
+[Home](https://github.com/gilgameshskytrooper/prometheus/wiki)
+[Hardware](https://github.com/gilgameshskytrooper/prometheus/wiki/Hardware)
+* [Prometheus v1](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
+* [Prometheus v2](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-2)
+[Software](https://github.com/gilgameshskytrooper/prometheus/wiki/Software)
+* [Easy Way](https://github.com/gilgameshskytrooper/prometheus/wiki/Easy-Way)
+* [Install From Source](https://github.com/gilgameshskytrooper/prometheus/wiki/Install-From-Source)
