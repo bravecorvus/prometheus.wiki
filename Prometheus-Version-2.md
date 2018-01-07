@@ -65,13 +65,16 @@ Furthermore, the logical signal to disable the 12V circuit is:
 | 2 | True/False |
 | 7 | True/False |
 
-> *Programmatically, I am sending `False` to all three connections, but as long as you disable Enable1, the circuit is stopped.*
+> *Programmatically, I am sending `False` to all three connections, but as long as you disable `Enable1`, the circuit is stopped.*
 
-Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 5 as Input1, and Pi GPIO pin 6 as Input2, connect the RPi GPIO pins to L293D pins as follows:
+Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 22 as Input1, and Pi GPIO pin 23 as Input2, connect the RPi GPIO pins to L293D pins as follows:
 
 | L293D Pin | Description |
 | --- | --- |
 | 1 | Connects to the Pi GPIO Pin 17 |
-| 2 | Connects to the Pi GPIO Pin 5 |
-| 7 | Connects to Pi GPIO Pin 6 |
+| 2 | Connects to the Pi GPIO Pin 22 |
+| 7 | Connects to Pi GPIO Pin 23 |
+*Note, I had to change pin 5 to 22 and pin 6 to 23 from my original prototype schematic since [my RPi sound card uses both 5 and 6](https://www.hifiberry.com/build/documentation/gpio-usage-of-hifiberry-boards/).*
+
+
 
