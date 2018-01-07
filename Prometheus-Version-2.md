@@ -1,3 +1,5 @@
+| ITEMS | DESCRIPTION | QUANTITY |
+| ------- | --------- | -------- |
 | Raspberry Pi 3B | Runs all the logic and supplies 5V to the motor driver | x1 |
 | L293D | Motor Driver that is will either allow the circuit to the vibrator, or disallow | x1 (I would bulk buy more) |
 | SonicAlert SS12V Bed Shaker (Or some other vibration capable device) | Bed shaker, runs 12V @ 0.5A (peak 12V @ 1.0A) Center Pin Positive | x1 |
