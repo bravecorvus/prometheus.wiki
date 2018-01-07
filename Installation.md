@@ -46,7 +46,7 @@ Then you need to add a GOPATH in `~/.profile` (or `~/.bashrc` if you prefer)
 export GOPATH=/home/pi/go
 export PATH=$PATH:$(go env GOPATH)/bin
 ```
-Then, you need to add those environments to bash.
+Then, you need to add those environments to bash. *You only have to do this once. `~/.profile` is sourced every time you start a new instance of the bash shell.
 ```
 source ~/.profile
 ```
@@ -55,6 +55,8 @@ Now that you have a Golang environment set up, get the packages Prometheus depen
 go get github.com/robfig/cron
 go get github.com/stianeikeland/go-rpio
 ```
+> `robfig/cron` is a library that provides an easy to use cron task interface (which Prometheus uses to run the alarm logic exactly once a minute (as well as the 1 second interval to send the time signal via serial USB to the Nixie Clock Arduino board)
+> `stianeikeland/go-rpio` is a library that lets you work with the GPIO pins using golang. The code that directly uses `go-rpio` is located in [gpio/gpio.go](https://godoc.org/github.com/gilgameshskytrooper/prometheus/gpio)
 
 ### Pull and Build Prometheus
 
@@ -72,7 +74,6 @@ To run prometheus automatically in the background for every reboot, you will wan
 /[path_to_prometheus]/prometheus &
 ```
 When you restart the Pi, prometheus will automatically run. *The `&` at the end is to ensure that bash runs prometheus, then sends it to a background in order to finish other boot processes.*
-
 
 ---
 With either method, Prometheus will run automatically when your Pi starts up.
