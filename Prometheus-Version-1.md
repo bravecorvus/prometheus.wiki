@@ -37,7 +37,7 @@ This means that we need the following connections to supply power to the chip (b
 | 4 | Connects to the RPi's 5V GND |
 | 5 | Connects to the RPi's 5V GND |
 | 8 | Connects with the 12V+ power. |
-| 9 | Connects to Pi's 5V+ |
+| 9 | Connects to RPi's 5V+ |
 | 12 | 12V Ground |
 | 13 | 12V Ground |
 
