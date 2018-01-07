@@ -26,8 +26,10 @@ The main Prometheus program is run on the Raspberry Pi. The Raspberry Pi is resp
 ## L293D Motor Driver
 The L293D motor driver is a bi-directional motor driving chip which enables or disables a 12V current (or even reverses the direction of the current) based on 3 digital logical signals. (For our purposes, think of it as a standard room light switch that is controlled digitally rather than through a physical flip of the switch.) *Although it fits within the capabilities of the L293D, we definitely don't want to reverse the current for fear of damaging the Bed Vibrator.
 
-Looking at the following diagram of the L293D schematic 
+Observe the following L293D schematic.
 ![L293D](http://www.robotplatform.com/howto/L293/img_l/L293D_Skeleton.jpg)
+
+
 
 Connects the following way using the BCM layout for Pi 3 (https://i.stack.imgur.com/yWGmW.png)
 1. Connects to the Pi GPIO Pin 17
