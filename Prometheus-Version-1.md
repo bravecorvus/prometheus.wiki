@@ -80,7 +80,7 @@ If you need help to figure out the GPIO pin numbers, check out this chart:
 ---
 
 ## Schematic
-![schematic](https://78.media.tumblr.com/5f86ab2da2a978d34718811c4d0e289e/tumblr_p27j9p1ISZ1s5a4bko1_540.png)
+![schematic](https://78.media.tumblr.com/5f86ab2da2a978d34718811c4d0e289e/tumblr_p27j9p1ISZ1s5a4bko1_1280.png)
 
 ---
 
