@@ -1,3 +1,8 @@
+---
+![version2](https://78.media.tumblr.com/4c89a9ebb14b5a4729767dd59eb63ec9/tumblr_p27fg0mor71s5a4bko1_1280.jpg)
+---
+
+# Components
 | ITEMS | DESCRIPTION | QUANTITY |
 | ------- | --------- | -------- |
 | Raspberry Pi 3B | Runs all the logic and supplies 5V to the motor driver | x1 |
@@ -11,3 +16,6 @@
 | Arduino based Nixie Clock | You have some freedom here, but I personally chose [GRA & AFCH NCS 314](http://www.ebay.com/itm/Nixie-Tubes-Clock-Arduino-Shield-NCS314-for-xUSSR-IN-14-Nixie-Tubes-WITH-TUBES-/162198121548?hash=item25c3c2ec4c:g:JgUAAOSwAuZX6W87) which runs on Arduino (not included). *An important note: The Pi is NOT directly controlling the cold cathode displays. The logic to run the clock is running on the Arduino itself. Instead of a master -> slave architecture, Prometheus is only sending the time + LED information via serial USB, and the Arduino logic board is controlling the analog switching required to run the nixie clock as well as self-adjusting its own internal clock based on that information* | x1 |
 | 12V to 5V Step Converter | Since we want a single power supply to power everything (and Raspberry Pi will definitely burn out if you use 12V, we need to convert it to a stable 5V for the Pi + soundcard circuit)  | 1x |
 | 12V Power Toggle Switch | This adds a separate mechanism to enable or disable the circuits other than just unplugging the device. I am using a three toggle racing switch (made for cars) to independently control the circuits powering the nixie clock, the Raspberry Pi, and the bed vibrator separately. Although 3 might be overkill , you will want at least 2 for reasons I will explain later. | 2x-3x |
+
+# Wiring
+Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner, more convenient build, the schematic is a bit more complex because of this.
