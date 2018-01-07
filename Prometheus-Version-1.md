@@ -18,7 +18,7 @@
 | Arduino based Nixie Clock | You have some of freedom here, but I personally chose [GRA & AFCH NCS 314](http://www.ebay.com/itm/Nixie-Tubes-Clock-Arduino-Shield-NCS314-for-xUSSR-IN-14-Nixie-Tubes-WITH-TUBES-/162198121548?hash=item25c3c2ec4c:g:JgUAAOSwAuZX6W87) which runs on Arduino (not included) | x1 |
 
 # Wiring
-Version 1 uses two different circuits. The 12V circuit powers the bed vibrator and the nixie display while the 5V circuit powers the Raspberry Pi. The 5V circuit is necessary because you cannot run the Raspberry Pi on the 12V circuit without the risk of doing irreparable damage.
+Version 1 uses two different circuits. The 12V circuit powers the bed vibrator and the nixie display while the 5V circuit powers the Raspberry Pi and the L293D. The 5V circuit is necessary because you cannot run the Raspberry Pi on the 12V circuit without the risk of doing irreparable damage.
 
 ## Pi
 The main Prometheus program is run on the Raspberry Pi. The Raspberry Pi is responsible for hosting a small website which acts as the user interface for the alarms, getting accurate time from the web (which it will use to check if the user supplied alarm time matches the current time at the beginning of every minute), sending the logical signals to the L293D motor driver chip (to enable or disable the 12V current to the bed vibrator) via GPIO pins, and outputting alarm sounds (to a external sound system).
@@ -29,17 +29,38 @@ The L293D motor driver is a bi-directional motor driving chip which enables or d
 Observe the following L293D schematic.
 ![L293D](http://www.robotplatform.com/howto/L293/img_l/L293D_Skeleton.jpg)
 
+This means that we need the following connections to supply power to the chip (both the 12V circuit that the chip controls, and the 5V that controls the chip).
 
-
-Connects the following way using the BCM layout for Pi 3 (https://i.stack.imgur.com/yWGmW.png)
-1. Connects to the Pi GPIO Pin 17
-2. Connects to the Pi GPIO Pin 22
-3. Connects to the + Signal for the Bed Vibrator
 4. Connects to the 5V GND
 5. Connects to the 5V GND
-6. Connects to the ground of the Bed Vibrator
-7. Connects to Pi GPIO Pin 23
 8. Connects with the 12V+ power.
 9. Connects to Pi 2 5V+
 12. 12V Ground
 13. 12V Ground
+
+To power the bed vibrator, we want to wire the bed vibrator to the L293D circuit as follows:
+3. The cathode (+) for the Bed Vibrator
+6. The anode (-) for the Bed Vibrator
+
+The logical signal to enable the 12V circuit is:
+| L293D Pin | Digital Boolean |
+| --- | --- |
+| 1 | True |
+| 2 | True |
+| 7 | False |
+
+Furthermore, the logical signal to disable the 12V circuit is:
+| L293D Pin | Digital Boolean |
+| --- | --- |
+| 1 | False |
+| 2 | False |
+| 7 | False |
+
+
+Therefore, in order to use Pi GPIO pin 17 as the Enable1, Pi GPIO pin 5 as Input1, and Pi GPIO pin 6 as Input2, connect the RPi GPIO pins to L293D pins as follows:
+1. Connects to the Pi GPIO Pin 17
+2. Connects to the Pi GPIO Pin 5
+7. Connects to Pi GPIO Pin 6
+
+If you need help to figure out the GPIO pin numbers, check out this chart:
+![GPIO](https://i.stack.imgur.com/yWGmW.png)
