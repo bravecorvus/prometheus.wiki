@@ -17,7 +17,8 @@
 | Spare USB Cable | To save on space, you are going to want to strip a USB cable (leaving the USB type A side intact and solder it directly to the USB port on the Arduino | x1 |
 | 12V to 5V Step Converter | Since we want a single power supply to power everything (and Raspberry Pi will definitely burn out if you use 12V, we need to convert it to a stable 5V for the Pi + soundcard circuit)  | 1x |
 | 12V Power Toggle Switch | This adds a separate mechanism to enable or disable the circuits other than just unplugging the device. I am using a three toggle racing switch (made for cars) to independently control the circuits powering the nixie clock, the Raspberry Pi, and the bed vibrator separately. Although 3 might be overkill , you will want at least 2 for reasons I will explain later. | 2x-3x |
-
+<br><br><br><br>
+---
 # Wiring
 Unlike v1, Prometheus v2 uses a single 12V power supply to power all components. Although the end result is a cleaner build, the schematic's complexity increased slightly. 
 
@@ -27,7 +28,8 @@ The main Prometheus program is run on the Raspberry Pi. The Raspberry Pi is resp
 Since the Pi needs a 5V power supply, we will use a 12V -> 5V converter to get the 5V power we need. Furthermore, instead of using the standard micro-USB port, we will power the Pi through the sound card's interface.
 
 ![hifiberry](https://www.hifiberry.com/wp-content/uploads/2017/04/digi_pro_power.jpg)
-*Ignore the 3.3V part. The updated [HifiBerry Digi+ Pro](https://www.hifiberry.com/products/digiplus/) gets the 3.3V power from the 5V.*
+*Ignore the 3.3V part. The updated [HifiBerry Digi+ Pro](https://www.hifiberry.com/products/digiplus/) gets the 3.3V power from the 5V.*<br><br>
+---
 
 ## L293D Motor Driver
 The L293D motor driver is a bi-directional motor driving chip which enables or disables a 12V current (or even reverses the direction of the current) based on 3 digital logical signals. (For our purposes, think of it as a standard room light switch that is controlled digitally rather than through a physical flip of the switch.) *Although it fits within the capabilities of the L293D, we definitely don't want to reverse the current for fear of damaging the Bed Vibrator.
@@ -88,7 +90,8 @@ Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to ac
 
 ### Prototype Board
 Please use the following picture as a reference to soldering the L293D board to a prototype board.
-![pcb](https://78.media.tumblr.com/e635e85bb7687cb91dd8d9e0413720ce/tumblr_p27mlsVq2c1s5a4bko1_1280.jpg)
+![pcb](https://78.media.tumblr.com/e635e85bb7687cb91dd8d9e0413720ce/tumblr_p27mlsVq2c1s5a4bko1_1280.jpg)<br><br>
+---
 
 ## NCS314 Nixie Clock
 NCS314 by GRA & Afch is a nixie clock shield that mounts on top of an Arduino Uno board. An Arduino mounted NCS314 functions as a standalone clock (even with its own alarm sounding mechanism using a micro-speaker system). They wrote [a set of arduino sketches](https://github.com/afch/NixeTubesShieldNCS314/blob/master/Frimwares/Source%20code/Hardware%20Version%201.1%20(HW1.1)/NixieClockShieldNCS314HW1.1.ino) that fully control the cold cathode displays (while keeping track of time using a RTC module on board the shield). However, after I built the prototype, I noticed that the RTC1307 module they were using was highly inaccurate, with time drifting about 10 minutes or so every month. Although the Raspberry Pi lacks an RTC module entirely, it receives accurate time via the NTP protocol as long as it is connected to the internet. Hence, I decided to add a portion of the main Prometheus program to send the most updated time to the Arduino via serial USB every second.
@@ -98,7 +101,8 @@ In order to do this, we need to make sure the Raspberry Pi and the clock is conn
 
 The USB is VERY difficult to solder as the 4 pins on the Arduino are so close to each other. This is problematic since you can only use a VERY small amount of solder make sure that the USB connectors don't short circuit. Because of the lack of solder, the connections between the wire and the connector kept on detaching. To prevent this from happening, I used a hot glue gun to solidify the joints on top of soldered areas.
 ![narrow](https://78.media.tumblr.com/5f5b3610a9ac64f7be0db1b301345182/tumblr_p27m0pWtFd1s5a4bko1_1280.jpg)
-![piside](https://78.media.tumblr.com/8f4f27c82cd81db56467d72d74e7ce39/tumblr_p27mbcp1pj1s5a4bko1_1280.jpg)
+![piside](https://78.media.tumblr.com/8f4f27c82cd81db56467d72d74e7ce39/tumblr_p27mbcp1pj1s5a4bko1_1280.jpg)<br><br>
+---
 
 ## Toggle Switch
 The toggle switch adds a mechanism to power down the clock without having to resort to unplugging it. Although it is theoretically possible to survive with 1 toggle switch, I suggest having 2 (1 for the nixie clock, and 1 for the Raspberry Pi) because the clock runs tests during its initialization sequence which delays the actual start of the main loop for the clock (which will cause problems on the Pi side because the clock will not be visible as a serial USB device).
