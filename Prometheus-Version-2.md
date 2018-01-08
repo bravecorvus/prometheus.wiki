@@ -105,3 +105,5 @@ The toggle switch adds a mechanism to power down the clock without having to res
 
 Toggle switches will generally have 3 wire connectors. One will be the power into the toggle switch, the second will will be the power cathode to the device you are trying to power, and the third is the ground.
 ![toggle](https://78.media.tumblr.com/11495c1d5cc986af71ee1aedb091cc83/tumblr_p27n353gd61s5a4bko1_1280.jpg)
+
+You will ground device directly to the same ground as the toggle switch. When the switch is flipped on, the 12V-in and the device cathode will connect, enabling the circuit. Off will cut this connection off.
