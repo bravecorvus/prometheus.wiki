@@ -5,7 +5,7 @@ For the purpose of this guide, I will refer to the prototype as Prometheus v1 an
 
 ---
 ### [Prometheus v1](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
-[![version1](https://78.media.tumblr.com/76f6b703325b9a30ae582988a6c8926c/tumblr_p27f80aH6b1s5a4bko1_1280.jpg)](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
+[![version1](https://78.media.tumblr.com/8a6a0065190fc3b9e3dad684a57f8a76/tumblr_p286xdDeC81s5a4bko1_1280.jpg)](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-1)
 
 ---
 ### [Prometheus v2](https://github.com/gilgameshskytrooper/prometheus/wiki/Prometheus-Version-2)
