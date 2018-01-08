@@ -108,9 +108,12 @@ The USB is VERY difficult to solder as the 4 pins on the Arduino are so close to
 ---
 
 ## Toggle Switch
-The toggle switch adds a mechanism to power down the clock without having to resort to unplugging it. Although it is theoretically possible to survive with 1 toggle switch, I suggest having 2 (1 for the nixie clock, and 1 for the Raspberry Pi) because the clock runs tests during its initialization sequence which delays the actual start of the main loop for the clock (which will cause problems on the Pi side because the clock will not be visible as a serial USB device).
+The toggle switch adds a mechanism to power down the clock without having to resort to unplugging it. Although it is theoretically possible to survive with 1 toggle switch, I suggest having 2 (1 for the nixie clock, and 1 for the 5V step converter powering the Pi and the 5V on the L293D) because the clock runs tests during its initialization sequence which delays the actual start of the main loop for the clock (which will cause problems on the Pi side because the clock will not be visible as a serial USB device).
 
 Toggle switches will generally have 3 wire connectors. One will be the power into the toggle switch, the second will will be the power cathode to the device you are trying to power, and the third is the ground.
 ![toggle](https://78.media.tumblr.com/11495c1d5cc986af71ee1aedb091cc83/tumblr_p27n353gd61s5a4bko1_1280.jpg)
 
-You will ground device directly to the same ground as the toggle switch. When the switch is flipped on, the 12V-in and the device cathode will connect, enabling the circuit. Off will cut this connection off.
+You will ground device directly to the same ground as the toggle switch. When the switch is flipped on, the 12V-in and the device cathode will connect, enabling the circuit. Off will cut this connection off.<br><br><br><br>
+
+---
+# Wrap-Up
