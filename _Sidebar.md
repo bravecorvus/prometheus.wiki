@@ -5,4 +5,5 @@
 * [Software](https://github.com/gilgameshskytrooper/prometheus/wiki/Software)
   * [Easy Way](https://github.com/gilgameshskytrooper/prometheus/wiki/Easy-Way)
   * [Install From Source](https://github.com/gilgameshskytrooper/prometheus/wiki/Install-From-Source)
+* [How to use UI](https://github.com/gilgameshskytrooper/prometheus/wiki/User-Interface-Tutorial)
 * [F.A.Q.](https://github.com/gilgameshskytrooper/prometheus/wiki/F.A.Q.)
