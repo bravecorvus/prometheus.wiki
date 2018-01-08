@@ -1,8 +1,13 @@
 > *Note, Prometheus has been thoroughly tested on Raspberry Pi 3B. Although there is no reason why it shouldn't work on other devices as well, I cannot guarantee it will work on your device if it is not Raspberry Pi 3B.*
 
+# Pre-Requisites
+You should start this step with a Raspberry Pi 3B with a fresh Raspbian installation. I will not cover this step as there are numerous articles online that detail how this can be done. [This](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) is a good place to start.
+
+> *Although not tested, I don't see any reason Raspbian Lite, DietPi, or any other distribution wouldn't work. However, if you are unsure, just stick to installing regular Raspbian on top of Raspberry Pi 3B as it will be much easier to troubleshoot using online resources as Raspbian is the most commonly installed OS on Raspberry Pi. The only scenario I can think in which these so called "lighter" OS's would come in handy is if you were using RPi Zero/RPi Zero W.*
+
 # Install Prometheus Dependencies on the Raspberry Pi
 
-First, you need VLC which prometheus uses to play sound files.
+First, you need VLC which Prometheus uses to play sound files.
 
 ```
 sudo apt install vlc-nox
@@ -25,3 +30,4 @@ Then you need to connect the Arduino board to the machine you downloaded the IDE
 Finally, click Upload (the right arrow located towards the top left side of the application) to compile and upload the sketch to the Arduino board.
 
 > *Note, my particular clock was hardware version 1.1. If you have a different model, or different make entirely, you will need to modify the source code to read in the time (and LED if you want) as bytes passed through the Serial USB interface by the Raspberry Pi. If you need pointers on what I modified, compare [my custom sketch](https://raw.githubusercontent.com/gilgameshskytrooper/prometheus/master/NCS314/NixieClockShieldNCS314HW1.1.ino) to [the original NCS314 sketch](https://raw.githubusercontent.com/afch/NixeTubesShieldNCS314/master/Frimwares/Source%20code/Hardware%20Version%201.1%20(HW1.1)/NixieClockShieldNCS314HW1.1.ino) for hardware version 1.1.
+
