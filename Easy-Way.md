@@ -1,4 +1,4 @@
-> *This will not work for devices other than Raspberry Pi 3B (specifically devices that aren't using ARMv8 processors), or if you are using a custom soundcard that shows up as anything other than `type hw card 0`.
+> *This will not work for devices other than Raspberry Pi 3B (specifically devices that aren't using ARMv8 processors), or if you are using a custom soundcard that shows up as anything other than `type hw card 0`.*
 
 The easiest way to install Prometheus is by downloading the prebuilt executable provided here under Releases, unzipping them, and then putting them in `rc.local`
 
