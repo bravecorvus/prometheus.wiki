@@ -66,3 +66,10 @@ ctl.!default {
 ```
 
 Please consult the documentation provided by the manufacturer of your sound card in order to get a better idea on what you need to do.
+
+The Prometheus program allows for either option of no sound card, or custom sound card. If you are using a custom sound card (other than HifiBerry Digi+ Pro), you will not be able to do the Easy Installation method outlined next (as you will probably need to go into the source code and modify the `cvlc` call commands to play via a different sound interface. However, since Prometheus will by default stick to using the standard `cvlc` call (unless changed in the web UI), if you are using the default TRS output, you can just use the Easy Installation method.
+
+# Install Prometheus
+There are two ways of installing Prometheus: [The Easy Way](https://github.com/gilgameshskytrooper/prometheus/wiki/Easy-Way) and [The Hard Way](https://github.com/gilgameshskytrooper/prometheus/wiki/Install-From-Source).
+
+Pick your poison.
