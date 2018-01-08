@@ -89,7 +89,9 @@ Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to ac
 ![digi](https://78.media.tumblr.com/42aa6a95b2f0df5309fdd6f30fc6bbca/tumblr_p27l3osHb11s5a4bko1_1280.jpg)
 
 ### Prototype Board
+
 Please use the following picture as a reference to soldering the L293D board to a prototype board.
+
 ![pcb](https://78.media.tumblr.com/e635e85bb7687cb91dd8d9e0413720ce/tumblr_p27mlsVq2c1s5a4bko1_1280.jpg)<br><br>
 ---
 
