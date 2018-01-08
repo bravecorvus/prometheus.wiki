@@ -17,7 +17,7 @@ sed -i 's/geteuid/getppid/' $(which cvlc)
 *Prometheus comes with an example sound file which it can play using VLC. You can change the sound by uploading a new sound file from the front-end UI.*
 
 # NCS314 Nixie Clock
-> *You might want to do this on your PC or Mac (as Arduino IDE requires Java which is an extra system dependency you might now want to install*
+> *You might want to do this on your PC or Mac (as Arduino IDE requires Java which is an extra system dependency you might not want to install on the Pi*
 You first need to download [Arduino IDE](https://www.arduino.cc/en/Main/Software). Next, download and open the modified NCS314 Sketch located [here](https://raw.githubusercontent.com/gilgameshskytrooper/prometheus/master/NCS314/NixieClockShieldNCS314HW1.1.ino).
 
 Then you need to connect the Arduino board to the machine you downloaded the IDE and sketch to via USB connector. Then, change the board type to Uno in `Tools > Board`. Next, change the port and select the correct USB port in `Tools > Port` (if Arduino is correctly connected to your computer, it should show up here).
