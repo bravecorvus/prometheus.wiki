@@ -14,7 +14,7 @@ sudo apt install bless
 sudo bless $(which cvlc)
 sed -i 's/geteuid/getppid/' $(which cvlc)
 ```
-*Prometheus comes with an example sound file which it can play using VLC. You can change this from the front-end UI.*
+*Prometheus comes with an example sound file which it can play using VLC. You can change the sound by uploading a new sound file from the front-end UI.*
 
 # NCS314 Nixie Clock
 
