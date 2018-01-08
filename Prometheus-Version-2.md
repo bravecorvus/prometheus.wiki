@@ -11,6 +11,7 @@
 | Wires | Breadboard wires. Make sure they can withstand some amount of current (12V), if you don't have a Pi 
 | Prototype Solder Board | To connect (solder) the wires to the L293D | x1 |
 | RPi Compatible Soundcard | Provides even better audio than USB Audio Interface used in v1 (Personally using the HiFiBerry Digi+ Pro and very satisfied with the result)  | x1 |
+| HQ Sound Cable | I am using an SPDIFF cable (a.k.a. optical) to get the best possible sound resolution between my Pi's sound card and my external sound system. | x1 |
 | 12V @3A+ DC Power Supply | Up from 12V @1A because we are using a single power source to power everything (Pi + Soundcard, Nixie Display, Bed Vibrator, Racing Switch LED | x1 |
 | Wall-Mount Barrel Plugs (5.5x2.1mm) | Since we want to mount the plugs into the clock's enclosure, you will need 2 wall-mounted ones (rather than breadboard ones) One for the 12V power in, and one to power the SSV12 Bed Vibrator | x2 |
 | Arduino based Nixie Clock | You have some freedom here, but I personally chose [GRA & AFCH NCS 314](http://www.ebay.com/itm/Nixie-Tubes-Clock-Arduino-Shield-NCS314-for-xUSSR-IN-14-Nixie-Tubes-WITH-TUBES-/162198121548?hash=item25c3c2ec4c:g:JgUAAOSwAuZX6W87) which runs on Arduino (not included). *An important note: The Pi is NOT directly controlling the cold cathode displays. The logic to run the clock is running on the Arduino itself. Instead of a master -> slave architecture, Prometheus is only sending the time + LED information via serial USB, and the Arduino logic board is controlling the analog switching required to run the nixie clock as well as self-adjusting its own internal clock based on that information* | x1 |
@@ -93,6 +94,17 @@ Since the Hifiberry Digi+ Pro mounts on top of the GPIO pins, we will need to ac
 Please use the following picture as a reference to soldering the L293D board to a prototype board.
 
 ![pcb](https://78.media.tumblr.com/e635e85bb7687cb91dd8d9e0413720ce/tumblr_p27mlsVq2c1s5a4bko1_1280.jpg)<br><br>
+
+---
+
+## Step Down Converter
+I found a medical grade step down converter which converts 12V to 5V. The converted 5V current is powering both the Raspberry Pi (via the soundcard's interface) and the L293D.
+
+![conv](https://78.media.tumblr.com/9a05fe1e3fdb632018ca7459183253fe/tumblr_p27nu509Wg1s5a4bko1_540.jpg)
+
+Although if you down the audiophile sound rabbit hole, they will tell you you need to get a $200 linear power supply (if you do not know what this means, don't worry about it), I found that my cheap power supply + conversion components were fine (I found no discernible audio degredation [albeit, I am no audiophile, nor sound engineer]).
+
+<br><br>
 ---
 
 ## NCS314 Nixie Clock
@@ -113,7 +125,10 @@ The toggle switch adds a mechanism to power down the clock without having to res
 Toggle switches will generally have 3 wire connectors. One will be the power into the toggle switch, the second will will be the power cathode to the device you are trying to power, and the third is the ground.
 ![toggle](https://78.media.tumblr.com/11495c1d5cc986af71ee1aedb091cc83/tumblr_p27n353gd61s5a4bko1_1280.jpg)
 
-You will ground device directly to the same ground as the toggle switch. When the switch is flipped on, the 12V-in and the device cathode will connect, enabling the circuit. Off will cut this connection off.<br><br><br><br>
+You will ground device directly to the same ground as the toggle switch. When the switch is flipped on, the 12V-in and the device cathode will connect, enabling the circuit. Off will cut this connection off.
+
+I personally am using a three switch racing toggle. I use the first toggle for the nixie clock, the second toggle for the 12V->5V step down converter, and the third toggle for the L293D VIn.<br><br><br><br>
 
 ---
 # Wrap-Up
+Those are all the components that Prometheus is built on.
