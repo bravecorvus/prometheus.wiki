@@ -31,3 +31,38 @@ Finally, click Upload (the right arrow located towards the top left side of the 
 
 > *Note, my particular clock was hardware version 1.1. If you have a different model, or different make entirely, you will need to modify the source code to read in the time (and LED if you want) as bytes passed through the Serial USB interface by the Raspberry Pi. If you need pointers on what I modified, compare [my custom sketch](https://raw.githubusercontent.com/gilgameshskytrooper/prometheus/master/NCS314/NixieClockShieldNCS314HW1.1.ino) to [the original NCS314 sketch](https://raw.githubusercontent.com/afch/NixeTubesShieldNCS314/master/Frimwares/Source%20code/Hardware%20Version%201.1%20(HW1.1)/NixieClockShieldNCS314HW1.1.ino) for hardware version 1.1.
 
+# Sound
+If you are using the default TRS output on the Raspberry Pi to play sound (which I highly discourage), you can skip this portion completely.
+
+To get good to excellent sound, you will need to output the sound through a external sound card (instead of built int TRS, or a USB sound card).
+
+You need to set up `~/.asoundrc` to read your card.
+
+For USB, it might look like the following.
+
+```
+vi ~/.asoundrc
+
+pcm.!default {
+    type hw
+    card 1
+}
+
+ctl.!default {
+    type hw
+    card 1
+}
+```
+
+For a custom sound card, it might look like the following:
+
+```
+pcm.!default {
+	type hw card 0
+}
+ctl.!default {
+	type hw card 0
+}
+```
+
+Please consult the documentation provided by the manufacturer of your sound card in order to get a better idea on what you need to do.
