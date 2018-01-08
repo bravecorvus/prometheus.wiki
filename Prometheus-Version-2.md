@@ -132,3 +132,14 @@ I personally am using a three switch racing toggle. I use the first toggle for t
 ---
 # Wrap-Up
 Those are all the components that Prometheus is built on.
+
+Here are some pictures of my set-up to help you get started.
+![img1](https://78.media.tumblr.com/89dbb6118ee1a33cdbcd6ad8904adb48/tumblr_p27ob9EHUb1s5a4bko10_1280.jpg)
+![img2](https://78.media.tumblr.com/ecff551b0756e8184978debd2b512025/tumblr_p27ob9EHUb1s5a4bko9_1280.jpg)
+![img3](https://78.media.tumblr.com/545130f0cef5504522afac37a75676ab/tumblr_p27ob9EHUb1s5a4bko8_1280.jpg)
+![img4](https://78.media.tumblr.com/3d7de849f27fd07bda2ab34ba69d74d4/tumblr_p27ob9EHUb1s5a4bko7_1280.jpg)
+![img5](https://78.media.tumblr.com/5b3e92bfffc8f758db00d0b1895dc0aa/tumblr_p27ob9EHUb1s5a4bko6_1280.jpg)
+![img6](https://78.media.tumblr.com/8b17b983ba98184ac3eb6ed5c95fc508/tumblr_p27ob9EHUb1s5a4bko5_1280.jpg)
+![img7](https://78.media.tumblr.com/987ad94242571d7f861ac514c980e1bc/tumblr_p27ob9EHUb1s5a4bko4_1280.jpg)
+![img8](https://78.media.tumblr.com/a81830eb4730a6787576070d0b20a345/tumblr_p27ob9EHUb1s5a4bko3_1280.jpg)
+![img9](https://78.media.tumblr.com/2e2ea043fafe1c1a63b856d0ff176b7f/tumblr_p27ob9EHUb1s5a4bko2_1280.jpg)
