@@ -99,3 +99,9 @@ In order to do this, we need to make sure the Raspberry Pi and the clock is conn
 The USB is VERY difficult to solder as the 4 pins on the Arduino are so close to each other. This is problematic since you can only use a VERY small amount of solder make sure that the USB connectors don't short circuit. Because of the lack of solder, the connections between the wire and the connector kept on detaching. To prevent this from happening, I used a hot glue gun to solidify the joints on top of soldered areas.
 ![narrow](https://78.media.tumblr.com/5f5b3610a9ac64f7be0db1b301345182/tumblr_p27m0pWtFd1s5a4bko1_1280.jpg)
 ![piside](https://78.media.tumblr.com/8f4f27c82cd81db56467d72d74e7ce39/tumblr_p27mbcp1pj1s5a4bko1_1280.jpg)
+
+## Toggle Switch
+The toggle switch adds a mechanism to power down the clock without having to resort to unplugging it. Although it is theoretically possible to survive with 1 toggle switch, I suggest having 2 (1 for the nixie clock, and 1 for the Raspberry Pi) because the clock runs tests during its initialization sequence which delays the actual start of the main loop for the clock (which will cause problems on the Pi side because the clock will not be visible as a serial USB device).
+
+Toggle switches will generally have 3 wire connectors. One will be the power into the toggle switch, the second will will be the power cathode to the device you are trying to power, and the third is the ground.
+![toggle](https://78.media.tumblr.com/11495c1d5cc986af71ee1aedb091cc83/tumblr_p27n353gd61s5a4bko1_1280.jpg)
