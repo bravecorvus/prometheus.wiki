@@ -1,3 +1,4 @@
+![img](https://78.media.tumblr.com/4c89a9ebb14b5a4729767dd59eb63ec9/tumblr_p27fg0mor71s5a4bko1_1280.jpg)
 Welcome to the Prometheus Alarm Clock Wiki.
 
 This is where I do my best to provide information about how to set up Prometheus clock.
