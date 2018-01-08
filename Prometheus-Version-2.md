@@ -104,6 +104,7 @@ In order to do this, we need to make sure the Raspberry Pi and the clock is conn
 The USB is VERY difficult to solder as the 4 pins on the Arduino are so close to each other. This is problematic since you can only use a VERY small amount of solder make sure that the USB connectors don't short circuit. Because of the lack of solder, the connections between the wire and the connector kept on detaching. To prevent this from happening, I used a hot glue gun to solidify the joints on top of soldered areas.
 ![narrow](https://78.media.tumblr.com/5f5b3610a9ac64f7be0db1b301345182/tumblr_p27m0pWtFd1s5a4bko1_1280.jpg)
 ![piside](https://78.media.tumblr.com/8f4f27c82cd81db56467d72d74e7ce39/tumblr_p27mbcp1pj1s5a4bko1_1280.jpg)<br><br>
+
 ---
 
 ## Toggle Switch
