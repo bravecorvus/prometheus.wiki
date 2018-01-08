@@ -7,3 +7,4 @@
   * [Install From Source](https://github.com/gilgameshskytrooper/prometheus/wiki/Install-From-Source)
 * [How to use UI](https://github.com/gilgameshskytrooper/prometheus/wiki/User-Interface-Tutorial)
 * [F.A.Q.](https://github.com/gilgameshskytrooper/prometheus/wiki/F.A.Q.)
+* [Photos](https://github.com/gilgameshskytrooper/prometheus/wiki/Screenshots,-InstaWorthy-Photos-and-other-Pretentious-Media)
